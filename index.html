@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бесплатный розыгрыш и подарки!</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin: 20px 0;
+        }
+        .photo {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #fff;
+            margin: 0 auto 10px auto;
+            display: block;
+            background-color: #ccc;
+        }
+        h1 { font-size: 22px; margin-bottom: 10px; }
+        p { font-size: 15px; margin-bottom: 20px; line-height: 1.4; color: #e0e0e0; }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 12px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: transform 0.2s, opacity 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover { transform: scale(1.03); opacity: 0.9; }
+        
+        /* Цвета основных кнопок */
+        .btn-whatsapp { background-color: #25D366; }
+        .btn-telegram { background-color: #0088cc; }
+        .btn-max { background-color: #8a2be2; }
+        .btn-vk { background-color: #0077FF; }
+        
+        .btn-card { 
+            background: linear-gradient(90deg, #FFD700 0%, #FF8C00 100%); 
+            color: #000;
+            font-size: 17px;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        /* --- БЛОК СВЯЗИ СО МНОЙ --- */
+        .divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.2);
+            margin: 25px 0 20px 0;
+        }
+        .btn-toggle { background-color: #4a4a4a; font-size: 15px; padding: 12px; }
+        
+        .hidden-contacts {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, opacity 0.4s ease-out;
+            opacity: 0;
+        }
+        .hidden-contacts.show {
+            max-height: 400px;
+            opacity: 1;
+            margin-top: 15px;
+        }
+        
+        .btn-mini {
+            padding: 12px;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- ФОТО -->
+        <img src="photo.jpg" alt="Мое фото" class="photo" onerror="this.src='https://via.placeholder.com/120?text=ФОТО'">
+        
+        <h1>Участвуй в розыгрыше! 🎉</h1>
+        <p>Выбери удобный мессенджер, вступай в наш закрытый чат и получи номерок для бесплатного розыгрыша.</p>
+        
+        <!-- КНОПКИ ГРУПП -->
+        <a href="https://chat.whatsapp.com/BayefIFHqj62vKx1rgKnCE" target="_blank" class="btn btn-whatsapp">Группа WhatsApp</a>
+        <a href="https://t.me/BiohackingZdorovya" target="_blank" class="btn btn-telegram">Группа Telegram</a>
+        <a href="https://max.ru/join/cZWexr2Zvj3Ffv-kznFsNDWYp2bmgYbljZaKYjkxSnI" target="_blank" class="btn btn-max">Группа Max</a>
+        
+        <p style="margin-top: 20px; font-weight: bold; font-size: 16px; color: #FFD700;">👇 Твой гарантированный бонус 👇</p>
+        
+        <!-- КНОПКА КАРТЫ -->
+        <a href="https://ru.siberianhealth.com/ru/shop/user/registration/PRIVILEGED_CLIENT/?referral=2534087123" target="_blank" class="btn btn-card">💳 Забрать карту (Кэшбэк 15%)</a>
+
+        <!-- ЛИЧНАЯ СВЯЗЬ -->
+        <div class="divider"></div>
+        
+        <!-- Кнопка-раскрывашка -->
+        <button id="toggle-btn" class="btn btn-toggle" onclick="toggleContacts()">Написать мне лично 🔽</button>
+        
+        <!-- Скрытые личные контакты -->
+        <div id="personal-box" class="hidden-contacts">
+            <a href="https://wa.me/79236412373" target="_blank" class="btn btn-mini btn-whatsapp">Мой WhatsApp</a>
+            <a href="https://t.me/n_otstavnov" target="_blank" class="btn btn-mini btn-telegram">Мой Telegram</a>
+            <a href="https://web.max.ru/29599455" target="_blank" class="btn btn-mini btn-max">Мой профиль Max</a>
+            <a href="https://vk.com/nikitaotstavnov" target="_blank" class="btn btn-mini btn-vk">Мой ВКонтакте</a>
+        </div>
+
+    </div>
+
+    <!-- Скрипт для анимации -->
+    <script>
+        function toggleContacts() {
+            var box = document.getElementById("personal-box");
+            var btn = document.getElementById("toggle-btn");
+            box.classList.toggle("show");
+            
+            if (box.classList.contains("show")) {
+                btn.innerHTML = "Скрыть контакты 🔼";
+            } else {
+                btn.innerHTML = "Написать мне лично 🔽";
+            }
+        }
+    </script>
+
+</body>
+</html>
